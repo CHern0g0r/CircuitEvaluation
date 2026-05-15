@@ -17,7 +17,7 @@ def _output_order_topo(graph: nx.DiGraph) -> list:
     return ordered
 
 
-def _input_count(graph: nx.DiGraph) -> int:
+def input_count(graph: nx.DiGraph) -> int:
     return sum(1 for n in graph.nodes() if _node_type(graph, n) == "INPUT")
 
 
@@ -76,15 +76,22 @@ def nx_to_aigverse(graph: nx.DiGraph) -> Aig:
     return aig
 
 
-def truth_tables_aigverse(aig: Aig, n_in: int) -> tuple[str, ...]:
-    """One binary string per PO, minterms in fixture order
-    (sorted inputs, MSB = first PI)."""
+def truth_tables_aigverse(aig: Aig, n_in: int) -> tuple[bytes, ...]:
+    """One packed column per PO, minterm m at bit (m % 8) of byte (m // 8)."""
     tables = aigverse_simulate(aig)
-    return tables
+    n_rows = 1 << n_in
+    nbytes = (n_rows + 7) // 8
+    columns: list[bytes] = []
+    for tt in tables:
+        out = bytearray(nbytes)
+        for m in range(n_rows):
+            if tt.get_bit(_bit_reverse(m, n_in)):
+                out[m // 8] |= 1 << (m % 8)
+        columns.append(bytes(out))
+    return tuple(columns)
 
 
-def extract_tt_aigverse(ckt: nx.DiGraph) -> tuple[str, ...]:
-    n_in = _input_count(ckt)
+def extract_tt_aigverse(ckt: nx.DiGraph) -> frozenset[bytes]:
+    n_in = input_count(ckt)
     aig = nx_to_aigverse(ckt)
-    tables = truth_tables_aigverse(aig, n_in)
-    return set(tables)
+    return frozenset(truth_tables_aigverse(aig, n_in))

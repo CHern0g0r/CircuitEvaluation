@@ -12,14 +12,6 @@ from aigevaluation.graph.utils import (
 _DATA_PKL = Path(__file__).resolve().parent / "data.pkl"
 
 
-def _semantic_node_type(data: dict) -> str:
-    return str(data.get("type") or data.get("node_type"))
-
-
-def _semantic_edge_type(data: dict) -> str:
-    return str(data.get("type") or data.get("edge_type") or "REG")
-
-
 def test_convert_to_edge_inverted() -> None:
     graph = nx.DiGraph()
     graph.add_node("i0", type="INPUT")
@@ -36,7 +28,6 @@ def test_convert_to_edge_inverted() -> None:
     assert converted.number_of_edges() == 3
 
 
-# @pytest.mark.skip()
 def test_convert_to_node_inverted() -> None:
     graph = nx.DiGraph()
     graph.add_node("i0", type="INPUT")

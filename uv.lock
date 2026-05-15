@@ -1,6 +1,6 @@
 version = 1
 revision = 3
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 
 [[package]]
 name = "aigevaluation"
@@ -31,6 +31,10 @@ version = "0.1.0"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/83/c9/631a4bbb90d40a6d8f61dc922a022b5c9b8ca3527ca01f96f4cba6305228/aigverse-0.1.0.tar.gz", hash = "sha256:0a983129411023907e17328be92a8a7bad6e9074296335a69e3107106ba634e9", size = 221635, upload-time = "2026-05-09T18:08:59.725Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/da/c2/a1eb13e9e31313823ec5bdf60612260447c0a718f54c80e0fdc9347e6355/aigverse-0.1.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:2f5a792cd9f4b37352159083deb0fb5e6054289cd2fee51317533eaf73130bbd", size = 739963, upload-time = "2026-05-09T18:08:38.771Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/5d/ae245c487c431ead02d02f8881ac3e18ce3857fa62828e6054959bf74882/aigverse-0.1.0-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d5d3522b39b49dd95eda69e97dd7cb57daa7bb4101cfed5e5e1487272bef8127", size = 801824, upload-time = "2026-05-09T18:08:40.797Z" },
+    { url = "https://files.pythonhosted.org/packages/39/5d/11aac4b5c766dbfdce1aa2d8f48560c11bcf4c03b7fb3730b2df7a2e4ee2/aigverse-0.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:574085790e41964321d0f1be89bc85fe44d44302a3ec9b3c6e159030e2452da8", size = 842461, upload-time = "2026-05-09T18:08:42.732Z" },
+    { url = "https://files.pythonhosted.org/packages/68/aa/8f52bcf809c831558c70944d98406439e4ab37f2a3d5a70deaf2373eaa8b/aigverse-0.1.0-cp311-cp311-win_amd64.whl", hash = "sha256:760660b43ca80a19f3c09f1f3101a798d3b680f2da80b5069b8859f01c6fe16f", size = 1277847, upload-time = "2026-05-09T18:08:44.42Z" },
     { url = "https://files.pythonhosted.org/packages/99/2b/27e745d1e6739851a955547756d9c3f19999ddd270c8d5d6fd36f7611b80/aigverse-0.1.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:315eaee05c0cd12680ad72f862dc83e1a184bfefe2cb482589f2fc109c544140", size = 732914, upload-time = "2026-05-09T18:08:46.056Z" },
     { url = "https://files.pythonhosted.org/packages/3f/f5/de9c0b5b57730dcf2e3c815123bad4e96fab9b0bfbeeef0dd3261225c1f6/aigverse-0.1.0-cp312-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:bb721755bef5a8bba14e3dcc493d2b0ed9659d971e9284162e5367bdfa6c34bb", size = 789035, upload-time = "2026-05-09T18:08:47.934Z" },
     { url = "https://files.pythonhosted.org/packages/34/dd/f0c49fe1a1292bc9e4e80b868bfd39c3a255162f43b44dfe10bc1f932628/aigverse-0.1.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ec45ebaf6b5fe0152b10501b55df024ceb15d99d2c3eb5595886ec3ef01539ff", size = 827509, upload-time = "2026-05-09T18:08:49.829Z" },

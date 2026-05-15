@@ -1,5 +1,8 @@
 import networkx as nx
 
+_NODE_TYPES = {'INPUT', 'OUTPUT', 'AND', 'NOT'}
+_EDGE_TYPES = {'REG', 'INV'}
+
 
 def convert_to_edge_inverted(graph: nx.DiGraph) -> nx.DiGraph:
     converted = nx.DiGraph()
@@ -8,20 +11,16 @@ def convert_to_edge_inverted(graph: nx.DiGraph) -> nx.DiGraph:
     converted.add_nodes_from(
         (node, data.copy())
         for node, data in graph.nodes(data=True)
-        if data.get('type', data.get('node_type')) != 'NOT'
+        if data.get('type') != 'NOT'
     )
 
     for source, target, data in graph.edges(data=True):
-        if node_data[target].get('type',
-                                 node_data[target].get('node_type')
-                                 ) == 'NOT':
+        if node_data[target].get('type') == 'NOT':
             edge_data = data.copy()
             edge_data['type'] = 'INV'
             for not_successor in graph.successors(target):
                 converted.add_edge(source, not_successor, **edge_data)
-        elif node_data[source].get('type',
-                                   node_data[source].get('node_type')
-                                   ) != 'NOT':
+        elif node_data[source].get('type') != 'NOT':
             edge_data = data.copy()
             edge_data.setdefault('type', 'REG')
             converted.add_edge(source, target, **edge_data)
@@ -31,8 +30,15 @@ def convert_to_edge_inverted(graph: nx.DiGraph) -> nx.DiGraph:
 
 def convert_to_node_inverted(graph: nx.DiGraph) -> nx.DiGraph:
     converted = nx.DiGraph()
-    node_data = graph.nodes
-    i = len(node_data)
+    i = 0
+
+    def next_node_id():
+        nonlocal i
+        while i in converted:
+            i += 1
+        node_id = i
+        i += 1
+        return node_id
 
     converted.add_nodes_from(
         (node, data.copy())
@@ -45,18 +51,18 @@ def convert_to_node_inverted(graph: nx.DiGraph) -> nx.DiGraph:
         # print(node, out_edges)
         inv_children = []
         for s, t, edata in out_edges:
-            if edata.get('type', edata.get('edge_type')) == 'INV':
+            if edata.get('type') == 'INV':
                 inv_children.append(t)
             else:
                 converted.add_edge(node, t, type='REG')
 
         if len(inv_children) > 0:
             # print('add NOT')
-            converted.add_node(i, type='NOT')
+            not_node = next_node_id()
+            converted.add_node(not_node, type='NOT')
             for child in inv_children:
-                converted.add_edge(node, i, type='REG')
-                converted.add_edge(i, child, type='REG')
-            i += 1
+                converted.add_edge(node, not_node, type='REG')
+                converted.add_edge(not_node, child, type='REG')
 
         # for s, t, edata in converted.edges(data=True):
         #     print(s, t, edata)
